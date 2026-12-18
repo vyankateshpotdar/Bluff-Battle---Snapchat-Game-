@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#261839">
+    <title>Bluff Battle — Midnight Market</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="game-shell" id="game-shell" data-screen="home">
+      <header class="topbar">
+        <a class="wordmark" href="#home-screen" aria-label="Bluff Battle home">
+          <span class="wordmark-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="wordmark-name">BLUFF<br><b>BATTLE</b></span>
+        </a>
+        <div class="day-badge"><span class="day-lamp" aria-hidden="true"></span><span id="day-label">DAILY TABLE</span></div>
+        <div class="audio-controls" aria-label="Audio settings">
+          <button class="icon-button" id="music-toggle" type="button" aria-label="Turn music off" aria-pressed="true"><span aria-hidden="true">♫</span></button>
+          <button class="icon-button" id="sound-toggle" type="button" aria-label="Turn sound effects off" aria-pressed="true"><span aria-hidden="true">✳</span></button>
+        </div>
+      </header>
+
+      <section class="screen home-screen" id="home-screen" aria-labelledby="home-title">
+        <div class="home-copy">
+          <p class="eyebrow"><span class="eyebrow-spark" aria-hidden="true">✳</span> THE MIDNIGHT MARKET</p>
+          <h1 id="home-title">Follow the gold.<br><span>Beat the table.</span></h1>
+          <p class="intro">One shared shuffle. Five quick rounds. Can you keep your eyes on the prize?</p>
+        </div>
+
+        <div class="market-stage" aria-label="A golden token beneath three cups on a market table">
+          <div class="stage-lamp" aria-hidden="true"></div>
+          <div class="stage-copy"><span>TONIGHT'S GAME</span><strong>THE<br>GOLD RUN</strong></div>
+          <div class="stage-cups" aria-hidden="true">
+            <span class="stage-token"></span>
+            <span class="stage-cup stage-cup-left"></span>
+            <span class="stage-cup stage-cup-mid"></span>
+            <span class="stage-cup stage-cup-right"></span>
+          </div>
+          <div class="stage-plaque"><span>5 ROUNDS</span><i></i><span>3 CHANCES</span><i></i><span>ONE DAILY SEED</span></div>
+        </div>
+
+        <div class="daily-card">
+          <div><span class="card-label">YOUR BEST TODAY</span><strong id="home-best">— — —</strong></div>
+          <div class="best-divider" aria-hidden="true"></div>
+          <div class="daily-score-copy"><span class="card-label">SAME SHUFFLE FOR EVERYONE</span><strong id="day-code">DAY 000</strong></div>
+          <span class="daily-token" aria-hidden="true"></span>
+        </div>
+
+        <div class="home-actions">
+          <button class="primary-button" id="daily-start" type="button"><span>Play today’s run</span><span class="button-icon" aria-hidden="true">↗</span></button>
+          <button class="secondary-button" id="practice-start" type="button">Practice the shuffle</button>
+          <p class="save-note" id="save-note" aria-live="polite">No score disappears. Your best stays yours.</p>
+        </div>
+      </section>
+
+      <section class="screen play-screen is-hidden" id="play-screen" aria-labelledby="play-title">
+        <div class="play-heading">
+          <div><p class="eyebrow" id="mode-label">DAILY RUN</p><h1 id="play-title">Track the token.</h1></div>
+          <div class="score-box"><span>POINTS</span><strong id="score-value">000</strong></div>
+        </div>
+        <div class="run-status-row">
+          <div class="round-track" id="round-track" aria-label="Round progress">
+            <span class="round-pip is-current" data-round="0"></span>
+            <span class="round-pip" data-round="1"></span>
+            <span class="round-pip" data-round="2"></span>
+            <span class="round-pip" data-round="3"></span>
+            <span class="round-pip" data-round="4"></span>
+          </div>
+          <span class="round-track-label" id="round-status" aria-live="polite">ROUND 1 / 5</span>
+          <div class="lives" aria-label="Three chances remaining" id="lives-display">
+            <span class="life-dot" data-life="0"></span><span class="life-dot" data-life="1"></span><span class="life-dot" data-life="2"></span>
+          </div>
+        </div>
+
+        <div class="table-scene" id="table-scene">
+          <div class="table-grain" aria-hidden="true"></div>
+          <div class="table-instruction" id="table-instruction" aria-live="polite">Watch the gold!</div>
+          <div class="shuffle-caption" id="shuffle-caption">THE DEALER IS SETTING THE CUPS</div>
+          <div class="cup-row" id="cup-row" aria-label="Choose the cup hiding the gold token">
+            <button class="cup" type="button" data-cup="0" aria-label="Choose left cup"><span class="cup-token"></span><span class="cup-shell"></span><span class="cup-shadow"></span></button>
+            <button class="cup" type="button" data-cup="1" aria-label="Choose middle cup"><span class="cup-token"></span><span class="cup-shell"></span><span class="cup-shadow"></span></button>
+            <button class="cup" type="button" data-cup="2" aria-label="Choose right cup"><span class="cup-token"></span><span class="cup-shell"></span><span class="cup-shadow"></span></button>
+          </div>
+          <div class="table-front" aria-hidden="true"><span>WATCH THE HANDS</span><span>NO PEEKING</span><span>TAKE YOUR SHOT</span></div>
+          <div class="feedback-stamp is-hidden" id="feedback-stamp" aria-live="assertive"></div>
+        </div>
+
+        <div class="play-footer">
+          <div class="streak-readout"><span class="streak-star" aria-hidden="true">✳</span><span id="streak-label">BUILD A STREAK</span></div>
+          <div class="round-points" id="round-points">+0 THIS ROUND</div>
+        </div>
+        <p class="play-hint" id="play-hint">Follow the gold token, then tap a cup.</p>
+      </section>
+
+      <section class="screen results-screen is-hidden" id="results-screen" aria-labelledby="results-title">
+        <div class="result-ribbon"><span id="result-kicker">DAILY RUN COMPLETE</span><span class="ribbon-star" aria-hidden="true">✳</span></div>
+        <div class="result-copy">
+          <p class="eyebrow" id="result-date">TODAY’S TABLE</p>
+          <h1 id="results-title">You read<br>the hands.</h1>
+          <p class="result-subtitle" id="result-subtitle">Your market score is ready.</p>
+        </div>
+        <div class="score-ticket">
+          <div><span>YOUR SCORE</span><strong id="final-score">000</strong></div>
+          <div class="ticket-divider" aria-hidden="true"></div>
+          <div><span>BEST STREAK</span><strong id="final-streak">0×</strong></div>
+          <span class="ticket-token" aria-hidden="true"></span>
+        </div>
+        <div class="result-stats">
+          <div class="result-stat"><span>FOUND</span><strong id="final-found">0 / 5</strong></div>
+          <div class="result-stat"><span>CHANCES LEFT</span><strong id="final-lives">3</strong></div>
+          <div class="result-stat"><span>BEST TODAY</span><strong id="final-best">000</strong></div>
+        </div>
+        <div class="result-rounds" id="result-rounds" aria-label="Round results"></div>
+        <div class="result-actions">
+          <button class="primary-button is-hidden" id="show-leaderboard" type="button"><span>Compare scores</span><span class="button-icon" aria-hidden="true">↗</span></button>
+          <button class="secondary-button replay-button" id="replay-run" type="button">Run it back</button>
+        </div>
+        <p class="share-note" id="share-note" aria-live="polite">Same daily path, fresh chance.</p>
+      </section>
+
+      <footer class="game-footer"><span>BLUFF BATTLE</span><span>READ THE HANDS</span></footer>
+    </main>
+    <script src="./snap-api.js"></script>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

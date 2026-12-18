@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@snap/web-lens-api": "^0.3.0"
+  }
+}
